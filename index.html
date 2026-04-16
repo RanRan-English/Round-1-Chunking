@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 关键：添加视口设置，让移动端适配更准确 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英语拼写练习 - 专业课程版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            padding: 40px 20px;
+            max-width: 820px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        .title {
+            text-align: center;
+            color: #2d3436;
+            margin-bottom: 12px;
+            font-size: 26px;
+            font-weight: 600;
+        }
+
+        .sub-title {
+            text-align: center;
+            color: #636e72;
+            margin-bottom: 35px;
+            font-size: 15px;
+        }
+
+        .progress {
+            text-align: center;
+            color: #555;
+            margin-bottom: 25px;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        /* 答题卡片 */
+        .question-box {
+            background: #ffffff;
+            padding: 50px 35px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            margin-bottom: 30px;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .chinese {
+            font-size: 24px;
+            color: #2d3436;
+            margin-bottom: 32px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 19px;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            outline: none;
+            text-align: center;
+            transition: border 0.2s;
+        }
+
+        .answer-input:focus {
+            border-color: #4a89dc;
+        }
+
+        .tip {
+            margin-top: 20px;
+            font-size: 17px;
+            height: 26px;
+            font-weight: 500;
+        }
+
+        .correct {
+            color: #2ecc71;
+        }
+
+        .wrong {
+            color: #e74c3c;
+        }
+
+        /* 结束页面 */
+        .finish-box {
+            text-align: center;
+            background: white;
+            padding: 50px 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .finish-title {
+            font-size: 23px;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .wrong-list {
+            text-align: left;
+            margin: 28px 0;
+            padding: 22px 26px;
+            background: #fff3f3;
+            border-radius: 12px;
+            border-left: 5px solid #e74c3c;
+        }
+
+        .wrong-list strong {
+            font-size: 17px;
+            color: #c0392b;
+        }
+
+        .wrong-list ul {
+            margin-top: 12px;
+            padding-left: 22px;
+            line-height: 1.7;
+        }
+
+        .wrong-list li {
+            font-size: 16px;
+            color: #2d3436;
+            margin-bottom: 6px;
+        }
+
+        /* 按钮 */
+        .btn {
+            padding: 13px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 0 10px;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .btn-primary {
+            background: #4a89dc;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3b7bcd;
+        }
+
+        .btn-success {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #27ae60;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ========== 新增：响应式媒体查询 ========== */
+        /* 平板设备 (768px 以下) */
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 15px;
+                max-width: 100%;
+            }
+            .title {
+                font-size: 22px;
+                margin-bottom: 10px;
+            }
+            .sub-title {
+                font-size: 14px;
+                margin-bottom: 25px;
+            }
+            .progress {
+                font-size: 15px;
+                margin-bottom: 20px;
+            }
+            .question-box {
+                padding: 35px 20px;
+                margin-bottom: 25px;
+            }
+            .chinese {
+                font-size: 20px;
+                margin-bottom: 25px;
+            }
+            .answer-input {
+                font-size: 17px;
+                padding: 12px 18px;
+            }
+            .tip {
+                font-size: 15px;
+                margin-top: 18px;
+            }
+            .finish-box {
+                padding: 35px 20px;
+            }
+            .finish-title {
+                font-size: 20px;
+                margin-bottom: 20px;
+            }
+            .wrong-list {
+                padding: 18px 20px;
+                margin: 20px 0;
+            }
+            .wrong-list strong {
+                font-size: 16px;
+            }
+            .wrong-list li {
+                font-size: 15px;
+            }
+            .btn {
+                padding: 12px 25px;
+                font-size: 15px;
+                margin: 5px 8px;
+            }
+        }
+
+        /* 手机设备 (480px 以下) */
+        @media (max-width: 480px) {
+            body {
+                padding: 15px 10px;
+            }
+            .title {
+                font-size: 20px;
+            }
+            .sub-title {
+                font-size: 13px;
+            }
+            .question-box {
+                padding: 25px 15px;
+            }
+            .chinese {
+                font-size: 18px;
+                margin-bottom: 20px;
+            }
+            .answer-input {
+                font-size: 16px;
+                padding: 10px 15px;
+            }
+            .tip {
+                font-size: 14px;
+            }
+            .finish-box {
+                padding: 25px 15px;
+            }
+            .btn {
+                display: inline-block;
+                margin: 8px 5px;
+                width: calc(50% - 10px);
+                box-sizing: border-box;
+                padding: 11px 0;
+            }
+            .wrong-list ul {
+                padding-left: 18px;
+            }
+        }
+
+        /* 小屏手机 (375px 以下) */
+        @media (max-width: 375px) {
+            .title {
+                font-size: 18px;
+            }
+            .chinese {
+                font-size: 17px;
+            }
+            .answer-input {
+                font-size: 15px;
+            }
+            .btn {
+                width: calc(100% - 10px);
+                margin: 5px 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1 class="title">Round 1-Chunking拼写训练</h1>
+    <p class="sub-title">热点社会议题</p>
+    <div class="progress" id="progress">进度：0/0</div>
+
+    <!-- 答题区 -->
+    <div class="question-box" id="questionBox">
+        <div class="chinese" id="chinese"></div>
+        <input type="text" class="answer-input" id="answerInput" placeholder="请输入英文拼写，按回车键提交">
+        <div class="tip" id="tip"></div>
+    </div>
+
+    <!-- 结果区 -->
+    <div class="finish-box hidden" id="finishBox">
+        <div class="finish-title" id="finishTitle"></div>
+        <div class="wrong-list" id="wrongList"></div>
+        <button class="btn btn-primary" id="restartBtn">重新练习全部</button>
+        <button class="btn btn-success hidden" id="practiceWrongBtn">专项练习错题</button>
+    </div>
+
+    <script>
+        // 最新完整题库（严格按照你提供的内容）
+        const wordList = [
+            { cn: "普遍存在的，无所不在的", en: "the ubiquity of" },
+            { cn: "引发普遍担忧", en: "fuel pervasive concerns" },
+            { cn: "大规模失业", en: "large-scale unemployment/mass unemployment" },
+            { cn: "各行各业的", en: "various industries" },
+            { cn: "工业自动化", en: "industrial automation" },
+            { cn: "提高生产力", en: "bolster productivity" },
+            { cn: "降低运营成本", en: "slash operational costs" },
+            { cn: "可能导致(不良结果)", en: "threaten to do" },
+            { cn: "取代传统岗位", en: "displace traditional roles" },
+            { cn: "应对问题", en: "address the issue/address the problem" },
+            { cn: "主动提升技能", en: "proactively upskill" },
+            { cn: "新兴技术", en: "emerging technologies" },
+            { cn: "确保", en: "ensure" },
+            { cn: "不断变化的", en: "ever-evolving" },
+            { cn: "数字职场", en: "digital workforce" },
+            { cn: "应对挑战", en: "navigate through challenges" },
+            { cn: "在不确定中前行", en: "navigate through uncertainty" },
+            { cn: "世界各地", en: "across the globe/worldwide/globally" },
+            { cn: "快速城市化", en: "rapid urbanization" },
+            { cn: "缓解过度拥挤", en: "relieve overcrowding/ease overcrowding/reduce overcrowding" },
+            { cn: "大城市", en: "metropolitan areas" },
+            { cn: "广泛的就业机会", en: "a wide range of employment opportunities" },
+            { cn: "生活成本", en: "living costs" },
+            { cn: "不断上涨的，不断升级的", en: "escalating" },
+            { cn: "不断攀升的生活成本", en: "escalating living costs" },
+            { cn: "承受着巨大的压力", en: "experience tremendous pressure" },
+            { cn: "做...的关键", en: "the key to" },
+            { cn: "解决问题的关键在于", en: "the key to addressing the issue lies in" },
+            { cn: "有针对性的举措", en: "targeted measures/targeted initiatives" },
+            { cn: "有针对性的政策", en: "targeted policies" },
+            { cn: "缓解城市拥堵", en: "alleviate urban congestion" },
+            { cn: "出台有针对性的措施", en: "introduce targeted initiatives" },
+            { cn: "欠发达地区", en: "underserved regions/underdeveloped regions" },
+            { cn: "以实现", en: "with the aim of" },
+            { cn: "均衡的人口分布", en: "balanced population distribution" },
+            { cn: "偏爱", en: "gravitate toward" },
+            { cn: "在于...", en: "lie in" },
+            { cn: "影视制作水平", en: "cinematic craftsmanship" },
+            { cn: "电影制作效果", en: "cinematic effects" },
+            { cn: "手艺，匠心", en: "craftsmanship" },
+            { cn: "很高水准的工艺", en: "a high standard of craftsmanship" },
+            { cn: "叙事功底", en: "narrative sophistication" },
+            { cn: "叙事手法", en: "narrative techniques" },
+            { cn: "在...方向的差异", en: "disparity in/the disparity in" },
+            { cn: "得益于...", en: "benefit from" },
+            { cn: "雄厚的资金支持", en: "substantial financial backing" },
+            { cn: "大力支持", en: "substantial support" },
+            { cn: "巨额投资", en: "substantial investment" },
+            { cn: "成熟的制作体系", en: "highly developed production systems" },
+            { cn: "呈现震撼的视觉效果", en: "deliver visually striking effects" },
+            { cn: "引人入胜的故事情节", en: "compelling storytelling" },
+            { cn: "精良的整体制作", en: "overall polished productions" },
+            { cn: "题材更为多元", en: "a broader spectrum of themes" },
+            { cn: "灵活新颖的叙事手法", en: "dynamic storytelling techniques" },
+            { cn: "格外吸引观众", en: "particularly engaging for viewers" },
+            { cn: "本土电影", en: "locally produced films" },
+            { cn: "缺乏原创性", en: "lack originality/fall short in terms of originality" },
+            { cn: "制作精良度", en: "production refinement" },
+            { cn: "日益全球化的娱乐格局中", en: "in an increasingly globalized entertainment landscape" },
+            { cn: "竞争力较弱", en: "less competitive" }
+        ];
+
+        let currentList = [];
+        let wrongList = [];
+        let currentIndex = 0;
+        let answered = false;
+
+        const progressEl = document.getElementById('progress');
+        const questionBoxEl = document.getElementById('questionBox');
+        const finishBoxEl = document.getElementById('finishBox');
+        const chineseEl = document.getElementById('chinese');
+        const answerInputEl = document.getElementById('answerInput');
+        const tipEl = document.getElementById('tip');
+        const finishTitleEl = document.getElementById('finishTitle');
+        const wrongListEl = document.getElementById('wrongList');
+        const restartBtnEl = document.getElementById('restartBtn');
+        const practiceWrongBtnEl = document.getElementById('practiceWrongBtn');
+
+        // 初始化
+        function initGame(list) {
+            currentList = [...list];
+            currentList.sort(() => Math.random() - 0.5);
+            currentIndex = 0;
+            wrongList = [];
+            answered = false;
+            renderQuestion();
+            questionBoxEl.classList.remove('hidden');
+            finishBoxEl.classList.add('hidden');
+            answerInputEl.focus();
+        }
+
+        // 显示题目
+        function renderQuestion() {
+            if (currentIndex >= currentList.length) {
+                showFinish();
+                return;
+            }
+            const cur = currentList[currentIndex];
+            chineseEl.textContent = cur.cn;
+            answerInputEl.value = '';
+            tipEl.textContent = '';
+            progressEl.textContent = `进度：${currentIndex + 1}/${currentList.length}`;
+            answered = false;
+        }
+
+        // 核心：按 / 分割，所有答案都正确
+        function getValidAnswers(enText) {
+            return enText.split('/').map(item => item.trim().toLowerCase());
+        }
+
+        // 校验答案
+        function checkAnswer() {
+            if (answered) {
+                currentIndex++;
+                renderQuestion();
+                return;
+            }
+
+            const user = answerInputEl.value.trim().toLowerCase();
+            const cur = currentList[currentIndex];
+            const validAnswers = getValidAnswers(cur.en);
+
+            answered = true;
+
+            if (validAnswers.includes(user)) {
+                tipEl.innerHTML = '<span class="correct">✅ 回答正确 | 按回车继续</span>';
+            } else {
+                if (!wrongList.some(w => w.cn === cur.cn)) {
+                    wrongList.push(cur);
+                }
+                tipEl.innerHTML = `<span class="wrong">❌ 正确答案：${cur.en} | 按回车继续</span>`;
+            }
+        }
+
+        // 结束页面
+        function showFinish() {
+            questionBoxEl.classList.add('hidden');
+            finishBoxEl.classList.remove('hidden');
+            const correctNum = currentList.length - wrongList.length;
+            finishTitleEl.textContent = `练习完成！正确：${correctNum} 题｜错误：${wrongList.length} 题`;
+
+            if (wrongList.length > 0) {
+                let html = '<strong>📋 错题列表</strong><ul>';
+                wrongList.forEach(item => {
+                    html += `<li>${item.cn}　→　${item.en}</li>`;
+                });
+                html += '</ul>';
+                wrongListEl.innerHTML = html;
+                practiceWrongBtnEl.classList.remove('hidden');
+            } else {
+                wrongListEl.innerHTML = '<strong>🎉 全部正确，非常优秀！</strong>';
+                practiceWrongBtnEl.classList.add('hidden');
+            }
+        }
+
+        // 回车提交
+        answerInputEl.addEventListener('keydown', e => {
+            if (e.key === 'Enter') checkAnswer();
+        });
+
+        // 按钮
+        restartBtnEl.addEventListener('click', () => initGame(wordList));
+        practiceWrongBtnEl.addEventListener('click', () => initGame(wrongList));
+
+        // 启动
+        initGame(wordList);
+    </script>
+</body>
+</html>
